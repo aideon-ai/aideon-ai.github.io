@@ -14,25 +14,25 @@
 
 :root {
   color-scheme: light dark;
-  --ground: #fcfcfc;
+  --ground: #fbf8f0;
   --text: #262626;
-  --secondary: #595959;
-  --line: #e6e6e6;
-  --accent: #3b656a;
+  --secondary: #5c5a55;
+  --line: #d4cbb8;
+  --accent: #243ec3;
   --action-text: #fff;
-  --selection: #d3dcdd;
+  --selection: #d9e0ff;
   font: 100%/1.6 Geist, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #1e1e1e;
+    --ground: #17182b;
     --text: #ddd;
-    --secondary: #aaa;
-    --line: #343434;
-    --accent: #7ca7ad;
-    --action-text: #1e1e1e;
-    --selection: #46585b;
+    --secondary: #a3a5bd;
+    --line: #444767;
+    --accent: #a9baff;
+    --action-text: #17182b;
+    --selection: #353e75;
   }
 }
 
@@ -61,7 +61,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .site-header a { text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; }
-.brand img { display: block; border-radius: 4px; }
+.brand img { display: block; }
 nav { display: flex; gap: 1rem; font-size: 0.9375rem; }
 nav a { padding-block: 0.35rem; }
 
