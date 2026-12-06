@@ -61,7 +61,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .site-header a { text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; }
-.brand img { display: block; border-radius: 4px; }
+.brand img { display: block; }
 nav { display: flex; gap: 1rem; font-size: 0.9375rem; }
 nav a { padding-block: 0.35rem; }
 
