@@ -1,0 +1,102 @@
+@font-face {
+  font-family: Geist;
+  src: url("assets/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url("assets/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: #fcfcfc;
+  --text: #262626;
+  --secondary: #595959;
+  --line: #e6e6e6;
+  --accent: #3b656a;
+  --action-text: #fff;
+  --selection: #d3dcdd;
+  font: 100%/1.6 Geist, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1e1e1e;
+    --text: #ddd;
+    --secondary: #aaa;
+    --line: #343434;
+    --accent: #7ca7ad;
+    --action-text: #1e1e1e;
+    --selection: #46585b;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--ground); }
+::selection { color: var(--text); background: var(--selection); }
+a { color: inherit; text-underline-offset: 0.25em; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.shell {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header a { text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; }
+.brand img { display: block; border-radius: 4px; }
+nav { display: flex; gap: 1rem; font-size: 0.9375rem; }
+nav a { padding-block: 0.35rem; }
+
+.intro { padding-block: clamp(4rem, 10vw, 8rem); }
+h1 {
+  max-width: 17ch;
+  margin: 0 0 1.25rem;
+  font: 500 clamp(2.65rem, 8.5vw, 6rem)/0.98 Newsreader, Georgia, serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p { margin: 0; color: var(--secondary); }
+.intro p { max-width: 49ch; font-size: clamp(1.0625rem, 2.5vw, 1.25rem); }
+
+.project {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.4rem 2rem;
+  padding-block: clamp(1.65rem, 4vw, 2.5rem);
+  border-block: 1px solid var(--line);
+}
+
+h2 { margin: 0 0 0.35rem; font: 550 2rem/1.1 Newsreader, Georgia, serif; }
+.project p { max-width: 53ch; }
+.project-link {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  color: var(--action-text);
+  background: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer { padding-block: 1.5rem; color: var(--secondary); font-size: 0.875rem; }
