@@ -16,6 +16,9 @@
   color-scheme: light dark;
   --ground: #fbf8f0;
   --text: #262626;
+  --heading: #262626;
+  --nav: #fbf8f0;
+  --nav-line: #f2ead7;
   --secondary: #5c5a55;
   --line: #d4cbb8;
   --accent: #243ec3;
@@ -28,6 +31,9 @@
   :root {
     --ground: #17182b;
     --text: #ddd;
+    --heading: #f5f5f5;
+    --nav: #21223a;
+    --nav-line: #17182b;
     --secondary: #a3a5bd;
     --line: #444767;
     --accent: #a9baff;
@@ -44,38 +50,44 @@ a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .shell {
-  width: min(100% - 2.5rem, 68rem);
+  width: min(100% - 3rem, 76rem);
   margin-inline: auto;
 }
 
+/* Header matches the Engineering site: full-width bar, 4rem high, 82rem content inside 1.5rem padding. */
 .site-header {
+  background: var(--nav);
+  border-bottom: 1px solid var(--nav-line);
+}
+.site-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.25rem;
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--line);
+  gap: 1.75rem;
+  max-width: 85rem;
+  min-height: 4rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.5rem;
 }
 
-.site-header a { text-decoration: none; }
+.site-header a { color: var(--heading); text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
-.brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; }
-.brand img { display: block; }
-nav { display: flex; gap: 1rem; font-size: 0.9375rem; }
-nav a { padding-block: 0.35rem; }
+.brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; }
+.brand img { display: block; width: 2rem; height: 2rem; }
+nav { display: flex; gap: 1.3rem; font-weight: 500; }
 
 .intro { padding-block: clamp(4rem, 10vw, 8rem); }
 h1 {
   max-width: 17ch;
   margin: 0 0 1.25rem;
-  font: 500 clamp(2.65rem, 8.5vw, 6rem)/0.98 Newsreader, Georgia, serif;
-  letter-spacing: -0.035em;
+  color: var(--heading);
+  font: 500 clamp(3.1rem, 5.9vw, 5.9rem)/0.99 Newsreader, Georgia, serif;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 p { margin: 0; color: var(--secondary); }
-.intro p { max-width: 49ch; font-size: clamp(1.0625rem, 2.5vw, 1.25rem); }
+.intro p { max-width: 51ch; color: var(--text); font-size: 1.25rem; line-height: 1.75; }
 
 .project {
   display: flex;
@@ -87,15 +99,15 @@ p { margin: 0; color: var(--secondary); }
   border-block: 1px solid var(--line);
 }
 
-h2 { margin: 0 0 0.35rem; font: 550 2rem/1.1 Newsreader, Georgia, serif; }
+h2 { margin: 0 0 0.35rem; color: var(--heading); font: 500 2rem/1.1 Newsreader, Georgia, serif; }
 .project p { max-width: 53ch; }
 .project-link {
   display: inline-block;
-  padding: 0.65rem 1rem;
-  border-radius: 4px;
+  padding: 0.9375rem 1.25rem;
+  border-radius: 0.4rem;
   color: var(--action-text);
   background: var(--accent);
-  font-weight: 600;
+  line-height: 1.35;
   text-decoration: none;
 }
 
