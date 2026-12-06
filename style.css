@@ -1,3 +1,4 @@
+/* Aideon AI site design. The values match the Engineering site (Starlight); DESIGN.md lists them. */
 @font-face {
   font-family: Geist;
   src: url("assets/geist.woff2") format("woff2");
@@ -13,10 +14,11 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --ground: #fbf8f0;
   --text: #262626;
   --heading: #262626;
+  --muted: #454545;
   --nav: #fbf8f0;
   --nav-line: #f2ead7;
   --secondary: #5c5a55;
@@ -24,14 +26,34 @@
   --accent: #243ec3;
   --action-text: #fff;
   --selection: #d9e0ff;
-  font: 100%/1.6 Geist, sans-serif;
+  --nav-height: 3.5rem;
+  --pad-x: 1rem;
+  font: 100%/1.75 Geist, sans-serif;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #17182b;
+  --text: #ddd;
+  --heading: #f5f5f5;
+  --muted: #ddd;
+  --nav: #21223a;
+  --nav-line: #17182b;
+  --secondary: #a3a5bd;
+  --line: #444767;
+  --accent: #a9baff;
+  --action-text: #17182b;
+  --selection: #353e75;
+}
+
+/* Without JavaScript, follow the system setting. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --ground: #17182b;
     --text: #ddd;
     --heading: #f5f5f5;
+    --muted: #ddd;
     --nav: #21223a;
     --nav-line: #17182b;
     --secondary: #a3a5bd;
@@ -42,19 +64,30 @@
   }
 }
 
+@media (min-width: 50em) {
+  :root { --nav-height: 4rem; --pad-x: 1.5rem; }
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--text); background: var(--ground); }
 ::selection { color: var(--text); background: var(--selection); }
 a { color: inherit; text-underline-offset: 0.25em; }
-a:hover { text-decoration: underline; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .shell {
-  width: min(100% - 3rem, 76rem);
+  width: min(100% - 2 * var(--pad-x), 76rem);
   margin-inline: auto;
 }
 
-/* Header matches the Engineering site: full-width bar, 4rem high, 82rem content inside 1.5rem padding. */
+/* Header: a full-width bar, as on Engineering. Its height includes the border. */
 .site-header {
   background: var(--nav);
   border-bottom: 1px solid var(--nav-line);
@@ -62,21 +95,49 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .site-header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.75rem;
-  max-width: 85rem;
-  min-height: calc(4rem - 1px); /* the bar is 4rem including its border, as on Engineering */
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  max-width: calc(82rem + 2 * var(--pad-x));
+  height: calc(var(--nav-height) - 1px);
   margin-inline: auto;
-  padding: 0.75rem 1.5rem;
+  padding-inline: var(--pad-x);
 }
-
 .site-header a { color: var(--heading); text-decoration: none; }
-.site-header a:hover { text-decoration: underline; }
-.brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; }
+.site-header a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; white-space: nowrap; }
 .brand img { display: block; width: 2rem; height: 2rem; }
-nav { display: flex; gap: 1.3rem; font-weight: 500; }
+.site-nav { display: flex; gap: clamp(0.75rem, 1.5vw, 1.3rem); margin-inline-start: 0.5rem; font-weight: 500; }
+.site-tools { display: flex; align-items: center; gap: 1rem; margin-inline-start: auto; }
+.icon-link { display: flex; color: var(--heading); }
+.icon-link svg { width: 1rem; height: 1rem; fill: currentColor; }
+.theme-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+.theme-select:hover { color: var(--heading); }
+.theme-select svg { position: absolute; pointer-events: none; fill: currentColor; }
+.theme-select .label-icon { inset-inline-start: 0; width: 0.875rem; height: 0.875rem; }
+.theme-select .caret { inset-inline-end: 0; width: 1.25rem; height: 1.25rem; }
+.theme-select select {
+  width: calc(6.25em + 1rem);
+  margin-inline: -0.5rem;
+  padding: 0.625rem 2rem 0.625rem 1.625rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  appearance: none;
+}
+.theme-select option { background: var(--nav); color: var(--text); }
+:root:not([data-theme-choice="dark"]) .theme-icon-dark,
+:root:not([data-theme-choice="light"]) .theme-icon-light,
+:root[data-theme-choice="dark"] .theme-icon-auto,
+:root[data-theme-choice="light"] .theme-icon-auto { display: none; }
 
-.intro { padding-block: clamp(4rem, 10vw, 8rem); }
+.intro { padding-block: clamp(3rem, 7vw, 7rem); }
 h1 {
   max-width: 17ch;
   margin: 0 0 1.25rem;
@@ -85,9 +146,28 @@ h1 {
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-
 p { margin: 0; color: var(--secondary); }
-.intro p { max-width: 51ch; color: var(--text); font-size: 1.25rem; line-height: 1.75; }
+.intro p {
+  max-width: 51ch;
+  color: var(--text);
+  font-size: clamp(1rem, calc(0.0625rem + 2vw), 1.25rem);
+  text-wrap: pretty;
+}
+
+/* Single-column pages, laid out as Engineering pages without a sidebar. */
+.panel { padding: 1.5rem var(--pad-x); }
+.panel + .panel { border-top: 1px solid var(--line); }
+.column { max-width: 45rem; margin-inline: auto; }
+.panel h1 { margin: 1rem 0 0; }
+.panel p { color: var(--text); }
+
+/* Page titles, as on Engineering docs pages. The homepage headline is larger. */
+h1.page-title {
+  max-width: none;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
 
 .project {
   display: flex;
@@ -98,17 +178,33 @@ p { margin: 0; color: var(--secondary); }
   padding-block: clamp(1.65rem, 4vw, 2.5rem);
   border-block: 1px solid var(--line);
 }
-
-h2 { margin: 0 0 0.35rem; color: var(--heading); font: 500 2rem/1.1 Newsreader, Georgia, serif; }
+h2 {
+  margin: 0 0 0.35rem;
+  color: var(--heading);
+  font: 500 clamp(1.75rem, 2.6vw, 2.25rem)/1.15 Newsreader, Georgia, serif;
+}
 .project p { max-width: 53ch; }
-.project-link {
+
+/* Primary button, as Starlight's: smaller on narrow screens. */
+.button {
   display: inline-block;
-  padding: 0.9375rem 1.25rem;
+  padding: 0.4375rem 1.125rem;
+  border: 1px solid var(--accent);
   border-radius: 0.4rem;
   color: var(--action-text);
   background: var(--accent);
-  line-height: 1.35;
+  font-size: 0.875rem;
+  line-height: 1.1875;
   text-decoration: none;
+}
+.button:hover { border-color: var(--text); background: var(--text); }
+@media (min-width: 50rem) {
+  .button { padding: 0.9375rem 1.25rem; font-size: 1rem; }
 }
 
 .site-footer { padding-block: 1.5rem; color: var(--secondary); font-size: 0.875rem; }
+
+@media (max-width: 32rem) {
+  .brand { font-size: 1rem; }
+  .theme-select { display: none; }
+}
