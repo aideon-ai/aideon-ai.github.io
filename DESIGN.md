@@ -47,8 +47,10 @@ Offer Dark, Light and Auto. Auto follows the system setting. Store the choice in
 ## Layout
 
 - The homepage content is at most 76rem wide.
-- A page without a sidebar uses a 45rem column, centred. Its title is in a band above a full-width line.
-- A project with sections links them in the header, and its sidebar lists only the pages of the current section.
+- A page has at most one page menu, on the left. Do not add a second menu, such as "On this page" on the right.
+- A project with sections links them in the header. The left menu lists only the pages of the current section, with the current page's headings (h2) nested under it. Every docs page has this menu, including a section with one page.
+- A page without a menu, such as a homepage or a not-found page, uses a 45rem column, centred.
+- A page title is in a band above a full-width line.
 - On narrow screens, a page has one menu button.
 
 ## Buttons
